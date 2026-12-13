@@ -6,4 +6,3 @@ ui/dist
 .git
 *.db
 *.db-*
-.dev.vars
