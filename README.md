@@ -90,8 +90,6 @@ cargo test --workspace
 - [`crates/simkl-mcp`](crates/simkl-mcp): the server: tools, authorization server, and views.
 - [`ui`](ui): the MCP Apps views, built into single-file HTML.
 
-The previous TypeScript server (`src/`) still deploys from this repository until the switch is complete.
-
 ## License
 
 MIT
