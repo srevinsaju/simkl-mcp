@@ -1,5 +1,4 @@
-# The simkl-mcp server (crates/simkl-mcp). The TypeScript worker in src/
-# deploys to Cloudflare with wrangler and does not use this image.
+# The simkl-mcp server (crates/simkl-mcp).
 
 # The ui:// views: single-file HTML that the server embeds. They import
 # the sign-in pages' tokens.css from the crate's templates.

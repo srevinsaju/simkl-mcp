@@ -11,10 +11,8 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
+            # builds the views in ui/
             bun
-            # wrangler runs on node
-            nodejs_22
-            # the Rust rewrite in crates/
             cargo
             clippy
             rustc
@@ -25,12 +23,11 @@
             resvg
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.libiconv ];
 
-          WRANGLER_SEND_TELEMETRY = "false";
           PLEX_FONTS = "${pkgs.ibm-plex}/share/fonts";
           FIRA_FONTS = "${pkgs.fira-code}/share/fonts";
           RUST_LOG = "simkl_mcp=debug,simkl_api=debug,tower_http=info";
           shellHook = ''
-            echo "simkl-mcp dev shell: bun $(bun --version), node $(node --version), rust $(rustc --version | cut -d' ' -f2)"
+            echo "simkl-mcp dev shell: bun $(bun --version), rust $(rustc --version | cut -d' ' -f2)"
           '';
         };
       });
