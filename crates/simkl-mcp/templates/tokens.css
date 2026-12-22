@@ -5,18 +5,23 @@
    (https://github.com/modelcontextprotocol/ext-apps, McpUiStyleVariableKey).
    Inside Claude the host sets them on the root element, which overrides the
    values here; the sign-in pages open in a plain browser and use these.
-   --accent and --accent-text are ours: the host has no brand color. */
+   --accent and --accent-text are ours: the host has no brand color.
+
+   Light mode and the accent are derived from one hue, that of the theme
+   colour (#2c3e50), at a fixed lightness and chroma per role. Dark mode is
+   the warm "paper black" of https://xwx.cat. */
 
 :root {
+    --hue: 249;
     --color-background-primary: #ffffff;
-    --color-background-secondary: #f5f6f7;
-    --color-background-tertiary: #eceef0;
-    --color-text-primary: #1f2428;
-    --color-text-secondary: #5f6870;
+    --color-background-secondary: oklch(96.7% 0.010 var(--hue));
+    --color-background-tertiary: oklch(91% 0.020 var(--hue));
+    --color-text-primary: oklch(22% 0.030 var(--hue));
+    --color-text-secondary: oklch(46% 0.033 var(--hue));
     --color-text-success: #2f7d4f;
     --color-text-warning: #a15c07;
     --color-text-danger: #b3261e;
-    --color-border-primary: #e2e5e8;
+    --color-border-primary: oklch(91% 0.020 var(--hue));
     --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
     --border-radius-sm: 6px;
@@ -24,40 +29,40 @@
     --border-radius-lg: 14px;
     --shadow-md: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
 
-    --accent: #2c3e50;
+    --accent: oklch(50% 0.14 var(--hue));
     --accent-text: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --color-background-primary: #262624;
-        --color-background-secondary: #1f1e1d;
-        --color-background-tertiary: #30302e;
-        --color-text-primary: #ecebe6;
-        --color-text-secondary: #a6a49c;
+        --color-background-primary: #1c1b17;
+        --color-background-secondary: #141310;
+        --color-background-tertiary: #2f2d27;
+        --color-text-primary: #efece2;
+        --color-text-secondary: #a8a497;
         --color-text-success: #7cc49a;
         --color-text-warning: #e2a85a;
         --color-text-danger: #f2948c;
-        --color-border-primary: #3a3936;
+        --color-border-primary: #2f2d27;
         --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
-        --accent: #a9c1d9;
-        --accent-text: #14212d;
+        --accent: oklch(85% 0.08 var(--hue));
+        --accent-text: oklch(22% 0.030 var(--hue));
         color-scheme: dark;
     }
 }
 
 :root[data-theme="dark"] {
-    --color-background-primary: #262624;
-    --color-background-secondary: #1f1e1d;
-    --color-background-tertiary: #30302e;
-    --color-text-primary: #ecebe6;
-    --color-text-secondary: #a6a49c;
+    --color-background-primary: #1c1b17;
+    --color-background-secondary: #141310;
+    --color-background-tertiary: #2f2d27;
+    --color-text-primary: #efece2;
+    --color-text-secondary: #a8a497;
     --color-text-success: #7cc49a;
     --color-text-warning: #e2a85a;
     --color-text-danger: #f2948c;
-    --color-border-primary: #3a3936;
+    --color-border-primary: #2f2d27;
     --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
-    --accent: #a9c1d9;
-    --accent-text: #14212d;
+    --accent: oklch(85% 0.08 var(--hue));
+    --accent-text: oklch(22% 0.030 var(--hue));
     color-scheme: dark;
 }
