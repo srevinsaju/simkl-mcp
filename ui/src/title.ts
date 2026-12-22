@@ -51,7 +51,7 @@ function renderTitle(host: App, title: TitleCard, parts: TitleParts) {
   const chips = el("div", { class: "chips" });
   if (entry) chips.append(el("span", { class: "chip status" }, STATUS_LABEL[entry.status]));
   if (entry?.user_rating) chips.append(el("span", { class: "chip" }, `★ ${entry.user_rating}`));
-  const link = el("button", { class: "chip", type: "button" }, "simkl.com ↗");
+  const link = el("button", { class: "chip", type: "button" }, "↗ simkl.com");
   link.addEventListener("click", () => void host.openLink({ url: title.url }));
   chips.append(link);
 

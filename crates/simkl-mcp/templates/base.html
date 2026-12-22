@@ -4,6 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
+    <script>
+        // A saved choice of theme, applied before the first paint. Without one, the system's setting decides.
+        try {
+            const saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch { /* storage is blocked: follow the system */ }
+    </script>
     <title>{% block title %}simkl-mcp{% endblock %}</title>
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -24,9 +31,25 @@
             color: var(--color-text-primary);
             min-height: 100vh;
             display: grid;
-            place-items: center;
-            padding: 24px 16px;
+            grid-template-rows: auto 1fr auto;
+            justify-items: center;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
         }
+
+        /* As on xwx.cat: top right, the sun in dark mode and the moon in light. */
+        .bar { width: 100%; min-height: 32px; display: flex; justify-content: flex-end; }
+        button.theme { flex: none; padding: 8px; border: 0; border-radius: 999px; background: none; color: var(--color-text-primary); }
+        button.theme:hover { filter: none; background: var(--color-background-tertiary); }
+        .theme svg { display: block; width: 16px; height: 16px; }
+        .theme .sun { display: none; color: #facc15; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme .sun { display: block; }
+            :root:not([data-theme="light"]) .theme .moon { display: none; }
+        }
+        :root[data-theme="dark"] .theme .sun { display: block; }
+        :root[data-theme="dark"] .theme .moon { display: none; }
 
         .sheet {
             width: 100%;
@@ -51,7 +74,6 @@
             border: 1px solid var(--color-border-primary);
             background: var(--color-background-secondary);
         }
-        .app.simkl { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
         .link { width: 40px; border-top: 2px dotted var(--color-border-primary); }
 
         .mark {
@@ -118,14 +140,48 @@
         h2 { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); }
         section { display: grid; gap: 10px; font-size: 14px; }
         .note { font-size: 13px; color: var(--color-text-secondary); }
+        a { color: var(--accent); text-underline-offset: 3px; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
         .foot a { color: inherit; }
+        .foot a:hover { color: var(--accent); }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         .foot { text-align: center; font: 12px/1.5 var(--font-mono); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+{% block style %}{% endblock %}
     </style>
 </head>
 <body>
+    <header class="bar">
+        <button class="theme" type="button" hidden>
+            {# Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, CC BY 4.0. #}
+            <svg class="sun" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+            <svg class="moon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+        </button>
+    </header>
     <main class="sheet">
         {% block content %}{% endblock %}
     </main>
+{% block footer %}{% endblock %}
+    <script>
+        {
+            const root = document.documentElement;
+            const toggle = document.querySelector(".theme");
+            const system = matchMedia("(prefers-color-scheme: dark)");
+            const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+            const label = () => {
+                toggle.ariaLabel = toggle.title = isDark() ? "Switch to light mode" : "Switch to dark mode";
+            };
+            toggle.addEventListener("click", () => {
+                root.dataset.theme = isDark() ? "light" : "dark";
+                try {
+                    localStorage.setItem("theme", root.dataset.theme);
+                } catch { /* storage is blocked: the choice lasts until the page closes */ }
+                label();
+            });
+            system.addEventListener("change", label);
+            label();
+            toggle.hidden = false;
+        }
+    </script>
 </body>
 </html>
