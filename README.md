@@ -92,13 +92,13 @@ cargo test --workspace
 
 ### Add a language
 
-The landing page's words are in [`crates/simkl-mcp/locales`](crates/simkl-mcp/locales), one [Fluent](https://projectfluent.org/fluent/guide/) file per language.
+The web pages' words are in [`crates/simkl-mcp/locales`](crates/simkl-mcp/locales), one [Fluent](https://projectfluent.org/fluent/guide/) file per language.
 
 1. Copy `en.ftl` to `<language tag>.ftl`, for example `de.ftl` or `pt-BR.ftl`.
 2. Translate what follows each `=`. Messages you leave out are shown in English.
 3. Run `cargo test -p simkl-mcp`, which fails if the file has a mistake in its syntax.
 
-The page is then served at `/<language tag>`, and linked from the others.
+The landing page is then served at `/<language tag>`, and linked from the others. The sign-in pages follow the browser's language.
 
 ## License
 

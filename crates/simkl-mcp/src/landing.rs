@@ -37,13 +37,6 @@ struct LandingPage<'a> {
     locales: &'a [Locale],
 }
 
-impl LandingPage<'_> {
-    /// A message in the page's language.
-    fn t(&self, id: &str) -> String {
-        self.locale.message(id)
-    }
-}
-
 /// Where the landing page is served in a language. Japanese is at `/jp`, as
 /// on https://xwx.cat; the others are at their tag.
 fn path(locale: &Locale) -> String {

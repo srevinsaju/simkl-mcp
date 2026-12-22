@@ -1,9 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block title %}{{ locale.message("failed-title") }}{% endblock %}
 
 {% block content %}
 <div class="mark danger" aria-hidden="true">!</div>
-<h1>{{ title }}</h1>
-<p class="sub">{{ text }}</p>
+<h1>{{ locale.message("failed-title") }}</h1>
+{% match failure %}
+{% when Failure::Rejected with (reason) %}
+<p class="sub" lang="en">{{ reason }}</p>
+{% when _ %}
+<p class="sub">{{ locale.message(failure.message_id()) }}</p>
+{% endmatch %}
 {% endblock %}

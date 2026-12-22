@@ -1,12 +1,9 @@
 {% extends "base.html" %}
 
-{% block lang %}{{ locale.tag() }}{% endblock %}
-{% block to_light %}{{ self.t("to-light") }}{% endblock %}
-{% block to_dark %}{{ self.t("to-dark") }}{% endblock %}
-{% block title %}{{ self.t("title") }}{% endblock %}
+{% block title %}{{ locale.message("title") }}{% endblock %}
 
 {% block head %}
-    <meta name="description" content="{{ self.t("description") }}">
+    <meta name="description" content="{{ locale.message("description") }}">
     <link rel="canonical" href="{{ origin }}{{ self::path(locale) }}">
 {% for each in locales %}
     <link rel="alternate" hreflang="{{ each.tag() }}" href="{{ origin }}{{ self::path(each) }}">
@@ -15,21 +12,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Simkl MCP">
     <meta property="og:url" content="{{ origin }}{{ self::path(locale) }}">
-    <meta property="og:locale" content="{{ self.t("og-locale") }}">
+    <meta property="og:locale" content="{{ locale.message("og-locale") }}">
 {% for each in locales if each.tag() != locale.tag() %}
     <meta property="og:locale:alternate" content="{{ each.message("og-locale") }}">
 {% endfor %}
-    <meta property="og:title" content="{{ self.t("title") }}">
-    <meta property="og:description" content="{{ self.t("description") }}">
+    <meta property="og:title" content="{{ locale.message("title") }}">
+    <meta property="og:description" content="{{ locale.message("description") }}">
     <meta property="og:image" content="{{ origin }}/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ self.t("image-alt") }}">
+    <meta property="og:image:alt" content="{{ locale.message("image-alt") }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2c3e50">
-{% if locale.tag() == "ja" %}
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
-{% endif %}
 {% endblock %}
 
 {% block style %}
@@ -50,47 +44,47 @@
 {% block content %}
 <img class="app-icon" src="/icon.png" width="56" height="56" alt="">
 <h1>Simkl MCP</h1>
-<p class="sub">{{ self.t("description") }}</p>
+<p class="sub">{{ locale.message("description") }}</p>
 
 <section>
-    <h2>{{ self.t("connect-heading") }}</h2>
+    <h2>{{ locale.message("connect-heading") }}</h2>
     <div class="field">
         <code id="mcp-url">{{ origin }}/mcp</code>
-        <button type="button" id="copy" aria-label="{{ self.t("copy-label") }}" data-copied="{{ self.t("copied") }}" data-copied-status="{{ self.t("copied-status") }}" data-failed="{{ self.t("copy-failed") }}" data-failed-status="{{ self.t("copy-failed-status") }}">{{ self.t("copy") }}</button>
+        <button type="button" id="copy" aria-label="{{ locale.message("copy-label") }}" data-copied="{{ locale.message("copied") }}" data-copied-status="{{ locale.message("copied-status") }}" data-failed="{{ locale.message("copy-failed") }}" data-failed-status="{{ locale.message("copy-failed-status") }}">{{ locale.message("copy") }}</button>
     </div>
-    <p>{{ self.t("connect") }}</p>
+    <p>{{ locale.message("connect") }}</p>
 </section>
 
 <section>
-    <h2>{{ self.t("read-heading") }}</h2>
+    <h2>{{ locale.message("read-heading") }}</h2>
     <dl class="tools">
-        <dt>search</dt><dd>{{ self.t("tool-search") }}</dd>
-        <dt>get_title</dt><dd>{{ self.t("tool-get_title") }}</dd>
-        <dt>get_episodes</dt><dd>{{ self.t("tool-get_episodes") }}</dd>
-        <dt>trending</dt><dd>{{ self.t("tool-trending") }}</dd>
-        <dt>calendar</dt><dd>{{ self.t("tool-calendar") }}</dd>
-        <dt>get_library</dt><dd>{{ self.t("tool-get_library") }}</dd>
-        <dt>up_next</dt><dd>{{ self.t("tool-up_next") }}</dd>
-        <dt>get_stats</dt><dd>{{ self.t("tool-get_stats") }}</dd>
+        <dt>search</dt><dd>{{ locale.message("tool-search") }}</dd>
+        <dt>get_title</dt><dd>{{ locale.message("tool-get_title") }}</dd>
+        <dt>get_episodes</dt><dd>{{ locale.message("tool-get_episodes") }}</dd>
+        <dt>trending</dt><dd>{{ locale.message("tool-trending") }}</dd>
+        <dt>calendar</dt><dd>{{ locale.message("tool-calendar") }}</dd>
+        <dt>get_library</dt><dd>{{ locale.message("tool-get_library") }}</dd>
+        <dt>up_next</dt><dd>{{ locale.message("tool-up_next") }}</dd>
+        <dt>get_stats</dt><dd>{{ locale.message("tool-get_stats") }}</dd>
     </dl>
 </section>
 
 <section>
-    <h2>{{ self.t("write-heading") }}</h2>
-    <p class="note">{{ self.t("write-note") }}</p>
+    <h2>{{ locale.message("write-heading") }}</h2>
+    <p class="note">{{ locale.message("write-note") }}</p>
     <dl class="tools">
-        <dt>set_status</dt><dd>{{ self.t("tool-set_status") }}</dd>
-        <dt>mark_watched</dt><dd>{{ self.t("tool-mark_watched") }}</dd>
-        <dt>unmark_watched</dt><dd>{{ self.t("tool-unmark_watched") }}</dd>
-        <dt>rate</dt><dd>{{ self.t("tool-rate") }}</dd>
-        <dt>unrate</dt><dd>{{ self.t("tool-unrate") }}</dd>
+        <dt>set_status</dt><dd>{{ locale.message("tool-set_status") }}</dd>
+        <dt>mark_watched</dt><dd>{{ locale.message("tool-mark_watched") }}</dd>
+        <dt>unmark_watched</dt><dd>{{ locale.message("tool-unmark_watched") }}</dd>
+        <dt>rate</dt><dd>{{ locale.message("tool-rate") }}</dd>
+        <dt>unrate</dt><dd>{{ locale.message("tool-unrate") }}</dd>
     </dl>
 </section>
 
 <section>
-    <h2>{{ self.t("self-host-heading") }}</h2>
-    <p>{{ self.t("self-host") }}</p>
-    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" hreflang="en" target="_blank" rel="noopener noreferrer">↗ {{ self.t("self-host-link") }}</a></p>
+    <h2>{{ locale.message("self-host-heading") }}</h2>
+    <p>{{ locale.message("self-host") }}</p>
+    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" hreflang="en" target="_blank" rel="noopener noreferrer">↗ {{ locale.message("self-host-link") }}</a></p>
 </section>
 
 <p class="visually-hidden" id="copy-status" role="status"></p>
@@ -120,7 +114,7 @@
 
 {% block footer %}
     <footer class="foot">
-        <a href="{{ self.t("home-url") }}">xwx.cat</a>
+        <a href="{{ locale.message("home-url") }}">xwx.cat</a>
         <nav class="languages">
 {% for each in locales if each.tag() != locale.tag() %}
             <a href="{{ self::path(each) }}" hreflang="{{ each.tag() }}" lang="{{ each.tag() }}">{{ each.message("language-name") }}</a>
