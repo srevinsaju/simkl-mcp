@@ -19,6 +19,7 @@ base64 = { workspace = true }
 clap = { workspace = true }
 cookie = { workspace = true }
 figment = { workspace = true }
+fluent-langneg = { workspace = true }
 fluent-templates = { workspace = true }
 garde = { workspace = true }
 jiff = { workspace = true }

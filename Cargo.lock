@@ -3238,6 +3238,7 @@ dependencies = [
  "clap",
  "cookie",
  "figment",
+ "fluent-langneg",
  "fluent-templates",
  "garde",
  "jiff",

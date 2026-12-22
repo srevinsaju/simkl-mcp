@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Connect to Simkl{% endblock %}
+{% block title %}{{ locale.message("consent-title") }}{% endblock %}
 
 {% block content %}
 <div class="apps" aria-hidden="true">
@@ -9,23 +9,23 @@
     <img class="app" src="/icon.png" width="44" height="44" alt="">
 </div>
 
-<h1>{{ client }} wants to use your Simkl account</h1>
-<p class="sub">Simkl asks you to sign in next, then sends you back to {{ redirect_host }}.</p>
+<h1>{{ self.heading() }}</h1>
+<p class="sub">{{ self.next_step() }}</p>
 
 <ul class="scopes">
-    <li><span class="icon read" aria-hidden="true">✓</span><span>Read your library<small>Watchlist, history, ratings and stats</small></span></li>
+    <li><span class="icon read" aria-hidden="true">✓</span><span>{{ locale.message("consent-read") }}<small>{{ locale.message("consent-read-detail") }}</small></span></li>
     {% if write %}
-    <li><span class="icon write" aria-hidden="true">✎</span><span>Change your library<small>Mark watched, rate, set status</small></span></li>
+    <li><span class="icon write" aria-hidden="true">✎</span><span>{{ locale.message("consent-write") }}<small>{{ locale.message("consent-write-detail") }}</small></span></li>
     {% endif %}
 </ul>
 
 <form method="post" action="/authorize">
     <input type="hidden" name="key" value="{{ key }}">
     <div class="actions">
-        <button class="secondary" type="submit" name="action" value="deny">Deny</button>
-        <button type="submit" name="action" value="allow">Continue to Simkl</button>
+        <button class="secondary" type="submit" name="action" value="deny">{{ locale.message("consent-deny") }}</button>
+        <button type="submit" name="action" value="allow">{{ locale.message("consent-allow") }}</button>
     </div>
 </form>
 
-<p class="foot">client {{ client }} · returns to {{ redirect_host }}</p>
+<p class="foot">{{ self.footnote() }}</p>
 {% endblock %}

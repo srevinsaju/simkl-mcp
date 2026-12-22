@@ -47,3 +47,25 @@ tool-unrate = 評価を取り消す
 self-host-heading = 自分で動かす
 self-host = Rust のバイナリ 1 つと SQLite ファイル 1 つで動きます。自分の Simkl アプリの登録が必要です。
 self-host-link = セルフホストの手順（英語）
+
+## Sign-in page. $client is the app that wants access, such as Claude, and
+## $host is where the user goes afterwards, such as claude.ai.
+
+consent-title = Simkl に接続
+consent-heading = { $client } が Simkl アカウントの利用を求めています
+consent-next-step = 次に Simkl でログインすると、{ $host } に戻ります。
+consent-read = ライブラリの閲覧
+consent-read-detail = ウォッチリスト、視聴履歴、評価、統計
+consent-write = ライブラリの変更
+consent-write-detail = 視聴の記録、評価、ステータスの変更
+consent-deny = 拒否
+consent-allow = Simkl に進む
+consent-footnote = クライアント { $client } · 戻り先 { $host }
+
+## A sign-in that can't go on
+
+failed-title = ログインできませんでした
+failed-expired = このログインは期限切れです。アプリからもう一度始めてください。
+failed-simkl = Simkl でのログインに失敗しました。アプリからもう一度始めてください。
+failed-write-not-granted = Simkl で変更の許可を得られませんでした。アプリからもう一度始めてください。
+failed-internal = 問題が発生しました。アプリからもう一度始めてください。

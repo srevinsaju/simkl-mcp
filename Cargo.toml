@@ -24,6 +24,7 @@ clap = { version = "4", features = ["derive", "env"] }
 cookie = "0.18"
 derive_more = { version = "2", features = ["as_ref", "display", "from", "into"] }
 figment = { version = "0.10", features = ["env", "toml"] }
+fluent-langneg = "0.13"
 fluent-templates = { version = "0.15", default-features = false, features = ["macros", "walkdir"] }
 garde = { version = "0.23", features = ["derive", "regex"] }
 governor = "0.10"

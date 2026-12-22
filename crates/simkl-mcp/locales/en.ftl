@@ -53,3 +53,25 @@ tool-unrate = Clear a rating
 self-host-heading = Run your own
 self-host = It's one Rust binary and a SQLite file. You need your own Simkl app.
 self-host-link = Self-hosting guide
+
+## Sign-in page. $client is the app that wants access, such as Claude, and
+## $host is where the user goes afterwards, such as claude.ai.
+
+consent-title = Connect to Simkl
+consent-heading = { $client } wants to use your Simkl account
+consent-next-step = Simkl asks you to sign in next, then sends you back to { $host }.
+consent-read = Read your library
+consent-read-detail = Watchlist, history, ratings and stats
+consent-write = Change your library
+consent-write-detail = Mark watched, rate, set status
+consent-deny = Deny
+consent-allow = Continue to Simkl
+consent-footnote = client { $client } · returns to { $host }
+
+## A sign-in that can't go on
+
+failed-title = Sign-in failed
+failed-expired = This sign-in has expired. Start again from your app.
+failed-simkl = Signing in with Simkl failed. Start again from your app.
+failed-write-not-granted = Simkl did not grant write access. Start again from your app.
+failed-internal = Something went wrong. Start again from your app.
