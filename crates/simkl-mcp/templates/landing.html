@@ -1,30 +1,33 @@
 {% extends "base.html" %}
 
-{% block lang %}{{ text.lang }}{% endblock %}
-{% block to_light %}{{ text.to_light }}{% endblock %}
-{% block to_dark %}{{ text.to_dark }}{% endblock %}
-{% block title %}{{ text.title }}{% endblock %}
+{% block lang %}{{ locale.tag() }}{% endblock %}
+{% block to_light %}{{ self.t("to-light") }}{% endblock %}
+{% block to_dark %}{{ self.t("to-dark") }}{% endblock %}
+{% block title %}{{ self.t("title") }}{% endblock %}
 
 {% block head %}
-    <meta name="description" content="{{ text.description }}">
-    <link rel="canonical" href="{{ origin }}{{ text.path }}">
-    <link rel="alternate" hreflang="en" href="{{ origin }}{{ ENGLISH.path }}">
-    <link rel="alternate" hreflang="ja" href="{{ origin }}{{ JAPANESE.path }}">
-    <link rel="alternate" hreflang="x-default" href="{{ origin }}{{ ENGLISH.path }}">
+    <meta name="description" content="{{ self.t("description") }}">
+    <link rel="canonical" href="{{ origin }}{{ self::path(locale) }}">
+{% for each in locales %}
+    <link rel="alternate" hreflang="{{ each.tag() }}" href="{{ origin }}{{ self::path(each) }}">
+{% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ origin }}/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Simkl MCP">
-    <meta property="og:url" content="{{ origin }}{{ text.path }}">
-    <meta property="og:locale" content="{{ text.og_locale }}">
-    <meta property="og:locale:alternate" content="{{ other.og_locale }}">
-    <meta property="og:title" content="{{ text.title }}">
-    <meta property="og:description" content="{{ text.description }}">
+    <meta property="og:url" content="{{ origin }}{{ self::path(locale) }}">
+    <meta property="og:locale" content="{{ self.t("og-locale") }}">
+{% for each in locales if each.tag() != locale.tag() %}
+    <meta property="og:locale:alternate" content="{{ each.message("og-locale") }}">
+{% endfor %}
+    <meta property="og:title" content="{{ self.t("title") }}">
+    <meta property="og:description" content="{{ self.t("description") }}">
     <meta property="og:image" content="{{ origin }}/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ text.image_alt }}">
+    <meta property="og:image:alt" content="{{ self.t("image-alt") }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2c3e50">
-{% if text.lang == "ja" %}
+{% if locale.tag() == "ja" %}
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 {% endif %}
 {% endblock %}
@@ -36,6 +39,7 @@
         .tools dd { color: var(--color-text-secondary); }
         :lang(ja) h2 { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
         footer.foot { width: 100%; max-width: 560px; display: flex; justify-content: space-between; gap: 24px; }
+        .languages { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
         @media (max-width: 480px) {
             .field code { padding: 9px 8px; font-size: 12px; }
             .tools { grid-template-columns: 1fr; gap: 0; }
@@ -46,40 +50,47 @@
 {% block content %}
 <img class="app-icon" src="/icon.png" width="56" height="56" alt="">
 <h1>Simkl MCP</h1>
-<p class="sub">{{ text.description }}</p>
+<p class="sub">{{ self.t("description") }}</p>
 
 <section>
-    <h2>{{ text.connect_heading }}</h2>
+    <h2>{{ self.t("connect-heading") }}</h2>
     <div class="field">
         <code id="mcp-url">{{ origin }}/mcp</code>
-        <button type="button" id="copy" aria-label="{{ text.copy_label }}" data-copied="{{ text.copied }}" data-copied-status="{{ text.copied_status }}" data-failed="{{ text.copy_failed }}" data-failed-status="{{ text.copy_failed_status }}">{{ text.copy }}</button>
+        <button type="button" id="copy" aria-label="{{ self.t("copy-label") }}" data-copied="{{ self.t("copied") }}" data-copied-status="{{ self.t("copied-status") }}" data-failed="{{ self.t("copy-failed") }}" data-failed-status="{{ self.t("copy-failed-status") }}">{{ self.t("copy") }}</button>
     </div>
-    <p>{{ text.connect }}</p>
+    <p>{{ self.t("connect") }}</p>
 </section>
 
 <section>
-    <h2>{{ text.read_heading }}</h2>
+    <h2>{{ self.t("read-heading") }}</h2>
     <dl class="tools">
-{% for (name, use_for) in text.read_tools %}
-        <dt>{{ name }}</dt><dd>{{ use_for }}</dd>
-{% endfor %}
+        <dt>search</dt><dd>{{ self.t("tool-search") }}</dd>
+        <dt>get_title</dt><dd>{{ self.t("tool-get_title") }}</dd>
+        <dt>get_episodes</dt><dd>{{ self.t("tool-get_episodes") }}</dd>
+        <dt>trending</dt><dd>{{ self.t("tool-trending") }}</dd>
+        <dt>calendar</dt><dd>{{ self.t("tool-calendar") }}</dd>
+        <dt>get_library</dt><dd>{{ self.t("tool-get_library") }}</dd>
+        <dt>up_next</dt><dd>{{ self.t("tool-up_next") }}</dd>
+        <dt>get_stats</dt><dd>{{ self.t("tool-get_stats") }}</dd>
     </dl>
 </section>
 
 <section>
-    <h2>{{ text.write_heading }}</h2>
-    <p class="note">{{ text.write_note }}</p>
+    <h2>{{ self.t("write-heading") }}</h2>
+    <p class="note">{{ self.t("write-note") }}</p>
     <dl class="tools">
-{% for (name, use_for) in text.write_tools %}
-        <dt>{{ name }}</dt><dd>{{ use_for }}</dd>
-{% endfor %}
+        <dt>set_status</dt><dd>{{ self.t("tool-set_status") }}</dd>
+        <dt>mark_watched</dt><dd>{{ self.t("tool-mark_watched") }}</dd>
+        <dt>unmark_watched</dt><dd>{{ self.t("tool-unmark_watched") }}</dd>
+        <dt>rate</dt><dd>{{ self.t("tool-rate") }}</dd>
+        <dt>unrate</dt><dd>{{ self.t("tool-unrate") }}</dd>
     </dl>
 </section>
 
 <section>
-    <h2>{{ text.self_host_heading }}</h2>
-    <p>{{ text.self_host }}</p>
-    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" hreflang="en" target="_blank" rel="noopener noreferrer">↗ {{ text.self_host_link }}</a></p>
+    <h2>{{ self.t("self-host-heading") }}</h2>
+    <p>{{ self.t("self-host") }}</p>
+    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" hreflang="en" target="_blank" rel="noopener noreferrer">↗ {{ self.t("self-host-link") }}</a></p>
 </section>
 
 <p class="visually-hidden" id="copy-status" role="status"></p>
@@ -109,7 +120,11 @@
 
 {% block footer %}
     <footer class="foot">
-        <a href="{{ text.home }}">xwx.cat</a>
-        <a href="{{ other.path }}" hreflang="{{ other.lang }}" lang="{{ other.lang }}">{{ other.own_name }}</a>
+        <a href="{{ self.t("home-url") }}">xwx.cat</a>
+        <nav class="languages">
+{% for each in locales if each.tag() != locale.tag() %}
+            <a href="{{ self::path(each) }}" hreflang="{{ each.tag() }}" lang="{{ each.tag() }}">{{ each.message("language-name") }}</a>
+{% endfor %}
+        </nav>
     </footer>
 {% endblock %}

@@ -152,7 +152,7 @@
 </head>
 <body>
     <header class="bar">
-        <button class="theme" type="button" hidden>
+        <button class="theme" type="button" data-to-light="{% block to_light %}Switch to light mode{% endblock %}" data-to-dark="{% block to_dark %}Switch to dark mode{% endblock %}" hidden>
 {% include "sun.svg" %}
 {% include "moon.svg" %}
         </button>
@@ -168,7 +168,7 @@
             const system = matchMedia("(prefers-color-scheme: dark)");
             const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
             const label = () => {
-                toggle.ariaLabel = toggle.title = isDark() ? "{% block to_light %}Switch to light mode{% endblock %}" : "{% block to_dark %}Switch to dark mode{% endblock %}";
+                toggle.ariaLabel = toggle.title = isDark() ? toggle.dataset.toLight : toggle.dataset.toDark;
             };
             toggle.addEventListener("click", () => {
                 root.dataset.theme = isDark() ? "light" : "dark";
