@@ -72,6 +72,25 @@ async fn landing_page_has_card_tags_and_mcp_url() {
     }
 }
 
+/// Each language has its own page, linked from the others. Building the app
+/// renders them all, so this also fails on a language file that doesn't parse
+/// and on a message missing from `en.ftl`.
+#[rstest]
+#[case::english("/", "en", r#"href="/jp" hreflang="ja""#)]
+#[case::japanese("/jp", "ja", r#"href="/" hreflang="en""#)]
+#[tokio::test]
+async fn landing_page_is_served_in_each_language(
+    #[case] path: &str,
+    #[case] lang: &str,
+    #[case] link: &str,
+) {
+    let (status, _, body) = get(path).await;
+    assert_eq!(status, StatusCode::OK);
+    let html = String::from_utf8(body).unwrap();
+    assert!(html.contains(&format!(r#"<html lang="{lang}">"#)));
+    assert!(html.contains(link), "no link to the other language");
+}
+
 #[rstest]
 #[case::icon("/icon.png")]
 #[case::link_preview("/og.png")]

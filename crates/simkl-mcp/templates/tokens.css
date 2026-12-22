@@ -22,7 +22,7 @@
     --color-text-warning: #a15c07;
     --color-text-danger: #b3261e;
     --color-border-primary: oklch(91% 0.020 var(--hue));
-    --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: "IBM Plex Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
     --border-radius-sm: 6px;
     --border-radius-md: 10px;
