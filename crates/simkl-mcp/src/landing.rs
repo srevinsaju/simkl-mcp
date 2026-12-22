@@ -1,5 +1,5 @@
-//! The page at `/`: what this server is and the URL to add to Claude, with
-//! the head tags link previews read.
+//! The page at `/`, and in Japanese at `/jp`: what this server is and the
+//! URL to add to Claude, with the head tags link previews read.
 //!
 //! The icon and the link-preview image are PNGs rendered from the SVGs next
 //! to them in `assets/`. The icon is Simkl's own mark, from simkl.com's
@@ -20,9 +20,7 @@ use axum::http::header::CONTENT_TYPE;
 use axum::routing::get;
 
 use crate::config::Config;
-
-/// One line on what this is, for the page and its link previews.
-const DESCRIPTION: &str = "Your Simkl watchlist, history and ratings, in Claude.";
+use crate::landing_text::{ENGLISH, JAPANESE, Text};
 
 const ICON: &[u8] = include_bytes!("../assets/icon.png");
 const OG_IMAGE: &[u8] = include_bytes!("../assets/og.png");
@@ -33,22 +31,29 @@ const OG_IMAGE: &[u8] = include_bytes!("../assets/og.png");
 struct LandingPage {
     /// The public origin, such as `https://simkl.xwx.cat`.
     origin: String,
-    description: &'static str,
+    text: &'static Text,
+    /// The other language, which the page links to.
+    other: &'static Text,
 }
 
-/// Crawlers may index the landing page and the images its link previews
+/// Crawlers may index the landing pages and the images its link previews
 /// use, and nothing else: `/authorize`, `/mcp` and the OAuth endpoints are
 /// for MCP clients, not search results.
-const ROBOTS: &str = "User-agent: *\nAllow: /$\nAllow: /icon.png\nAllow: /og.png\nDisallow: /\n";
+const ROBOTS: &str =
+    "User-agent: *\nAllow: /$\nAllow: /jp$\nAllow: /icon.png\nAllow: /og.png\nDisallow: /\n";
 
-/// `/`, `/robots.txt`, `/icon.png` and `/og.png`.
+/// `/`, `/jp`, `/robots.txt`, `/icon.png` and `/og.png`.
 pub fn router(config: &Config) -> Router {
-    let page = LandingPage {
+    let page = |text, other| LandingPage {
         origin: config.issuer().to_owned(),
-        description: DESCRIPTION,
+        text,
+        other,
     };
+    let english = page(&ENGLISH, &JAPANESE);
+    let japanese = page(&JAPANESE, &ENGLISH);
     Router::new()
-        .route("/", get(move || async move { page.clone() }))
+        .route(ENGLISH.path, get(move || async move { english.clone() }))
+        .route(JAPANESE.path, get(move || async move { japanese.clone() }))
         .route("/robots.txt", get(|| async { ROBOTS }))
         .route(
             "/icon.png",

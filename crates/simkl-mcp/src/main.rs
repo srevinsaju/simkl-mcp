@@ -7,6 +7,7 @@ mod auth;
 mod config;
 mod http;
 mod landing;
+mod landing_text;
 mod server;
 mod tools;
 mod views;

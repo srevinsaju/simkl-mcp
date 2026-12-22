@@ -1,21 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}Simkl MCP · your Simkl library in Claude{% endblock %}
+{% block lang %}{{ text.lang }}{% endblock %}
+{% block to_light %}{{ text.to_light }}{% endblock %}
+{% block to_dark %}{{ text.to_dark }}{% endblock %}
+{% block title %}{{ text.title }}{% endblock %}
 
 {% block head %}
-    <meta name="description" content="{{ description }}">
-    <link rel="canonical" href="{{ origin }}/">
+    <meta name="description" content="{{ text.description }}">
+    <link rel="canonical" href="{{ origin }}{{ text.path }}">
+    <link rel="alternate" hreflang="en" href="{{ origin }}{{ ENGLISH.path }}">
+    <link rel="alternate" hreflang="ja" href="{{ origin }}{{ JAPANESE.path }}">
+    <link rel="alternate" hreflang="x-default" href="{{ origin }}{{ ENGLISH.path }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Simkl MCP">
-    <meta property="og:url" content="{{ origin }}/">
-    <meta property="og:title" content="Simkl MCP · your Simkl library in Claude">
-    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ origin }}{{ text.path }}">
+    <meta property="og:locale" content="{{ text.og_locale }}">
+    <meta property="og:locale:alternate" content="{{ other.og_locale }}">
+    <meta property="og:title" content="{{ text.title }}">
+    <meta property="og:description" content="{{ text.description }}">
     <meta property="og:image" content="{{ origin }}/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Simkl MCP in Claude: asked whether Whiplash was watched, it shows the title card, marked completed and rated 10">
+    <meta property="og:image:alt" content="{{ text.image_alt }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2c3e50">
+{% if text.lang == "ja" %}
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+{% endif %}
 {% endblock %}
 
 {% block style %}
@@ -23,7 +34,10 @@
         .tools { display: grid; grid-template-columns: 8rem 1fr; gap: 6px 14px; }
         .tools dt { font: 13px/1.6 var(--font-mono); }
         .tools dd { color: var(--color-text-secondary); }
+        :lang(ja) h2 { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+        footer.foot { width: 100%; max-width: 560px; display: flex; justify-content: space-between; gap: 24px; }
         @media (max-width: 480px) {
+            .field code { padding: 9px 8px; font-size: 12px; }
             .tools { grid-template-columns: 1fr; gap: 0; }
             .tools dd { margin-bottom: 8px; }
         }
@@ -32,47 +46,40 @@
 {% block content %}
 <img class="app-icon" src="/icon.png" width="56" height="56" alt="">
 <h1>Simkl MCP</h1>
-<p class="sub">{{ description }}</p>
+<p class="sub">{{ text.description }}</p>
 
 <section>
-    <h2>Use it from Claude</h2>
+    <h2>{{ text.connect_heading }}</h2>
     <div class="field">
         <code id="mcp-url">{{ origin }}/mcp</code>
-        <button type="button" id="copy" aria-label="Copy Simkl MCP address">Copy</button>
+        <button type="button" id="copy" aria-label="{{ text.copy_label }}" data-copied="{{ text.copied }}" data-copied-status="{{ text.copied_status }}" data-failed="{{ text.copy_failed }}" data-failed-status="{{ text.copy_failed_status }}">{{ text.copy }}</button>
     </div>
-    <p>Add it as a custom connector in Claude and sign in with Simkl when asked.</p>
+    <p>{{ text.connect }}</p>
 </section>
 
 <section>
-    <h2>What it can read</h2>
+    <h2>{{ text.read_heading }}</h2>
     <dl class="tools">
-        <dt>search</dt><dd>Movies, shows and anime by name</dd>
-        <dt>get_title</dt><dd>Details, related titles and your status</dd>
-        <dt>get_episodes</dt><dd>Episodes, with what you've watched</dd>
-        <dt>trending</dt><dd>What's popular right now</dd>
-        <dt>calendar</dt><dd>What airs or releases soon</dd>
-        <dt>get_library</dt><dd>Your library, with progress and ratings</dd>
-        <dt>up_next</dt><dd>The next episode of what you're watching</dd>
-        <dt>get_stats</dt><dd>Time spent and counts by status</dd>
+{% for (name, use_for) in text.read_tools %}
+        <dt>{{ name }}</dt><dd>{{ use_for }}</dd>
+{% endfor %}
     </dl>
 </section>
 
 <section>
-    <h2>What it can change</h2>
-    <p class="note">Only after you allow it to.</p>
+    <h2>{{ text.write_heading }}</h2>
+    <p class="note">{{ text.write_note }}</p>
     <dl class="tools">
-        <dt>set_status</dt><dd>Watching, planned, on hold, completed or dropped</dd>
-        <dt>mark_watched</dt><dd>Record a watch, with a memo if you like</dd>
-        <dt>unmark_watched</dt><dd>Remove a watch</dd>
-        <dt>rate</dt><dd>Rate a title from 1 to 10</dd>
-        <dt>unrate</dt><dd>Clear a rating</dd>
+{% for (name, use_for) in text.write_tools %}
+        <dt>{{ name }}</dt><dd>{{ use_for }}</dd>
+{% endfor %}
     </dl>
 </section>
 
 <section>
-    <h2>Run your own</h2>
-    <p>It's one Rust binary and a SQLite file. You need your own Simkl app.</p>
-    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" target="_blank" rel="noopener noreferrer">↗ Self-hosting guide</a></p>
+    <h2>{{ text.self_host_heading }}</h2>
+    <p>{{ text.self_host }}</p>
+    <p><a href="https://github.com/srevinsaju/simkl-mcp#self-hosting" hreflang="en" target="_blank" rel="noopener noreferrer">↗ {{ text.self_host_link }}</a></p>
 </section>
 
 <p class="visually-hidden" id="copy-status" role="status"></p>
@@ -80,20 +87,29 @@
 <script>
     document.getElementById("copy").addEventListener("click", async (event) => {
         const button = event.currentTarget;
+        const { copied, copiedStatus, failed, failedStatus } = button.dataset;
         const status = document.getElementById("copy-status");
+        const label = button.textContent;
+        button.disabled = true;
         try {
             await navigator.clipboard.writeText(document.getElementById("mcp-url").textContent);
-            button.textContent = "Copied";
-            status.textContent = "Copied Simkl MCP address";
+            button.textContent = copied;
+            status.textContent = copiedStatus;
         } catch {
-            button.textContent = "Copy failed";
-            status.textContent = "Could not copy: select the address and copy it instead";
+            button.textContent = failed;
+            status.textContent = failedStatus;
         }
-        setTimeout(() => { button.textContent = "Copy"; }, 1500);
+        setTimeout(() => {
+            button.textContent = label;
+            button.disabled = false;
+        }, 1500);
     });
 </script>
 {% endblock %}
 
 {% block footer %}
-    <footer class="foot"><a href="https://xwx.cat">xwx.cat</a></footer>
+    <footer class="foot">
+        <a href="{{ text.home }}">xwx.cat</a>
+        <a href="{{ other.path }}" hreflang="{{ other.lang }}" lang="{{ other.lang }}">{{ other.own_name }}</a>
+    </footer>
 {% endblock %}
